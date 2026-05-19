@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Francisco Caballero</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#000;
+      overflow-x:hidden;
+      font-family:Arial, Helvetica, sans-serif;
+    }
+
+    .hero-overlay{
+      background:
+      linear-gradient(
+      to bottom,
+      rgba(0,0,0,0.05),
+      rgba(0,0,0,0.45),
+      rgba(0,0,0,0.94)
+      );
+    }
+
+    .glass{
+      background:rgba(255,255,255,0.05);
+      backdrop-filter:blur(12px);
+    }
+
+    .premium-border{
+      border:1px solid rgba(180,240,255,0.18);
+    }
+
+    .blue-glow{
+      box-shadow:0 0 80px rgba(120,220,255,0.14);
+    }
+
+    .hover-card{
+      transition:0.45s ease;
+    }
+
+    .hover-card:hover{
+      transform:translateY(-12px);
+      border-color:rgba(120,220,255,0.50);
+      box-shadow:0 0 65px rgba(120,220,255,0.22);
+    }
+
+    .hero-title{
+      animation:fadeUp 1s ease;
+    }
+
+    .hero-text{
+      animation:fadeUp 1.4s ease;
+    }
+
+    .hero-buttons{
+      animation:fadeUp 1.8s ease;
+    }
+
+    .slow-zoom{
+      animation:slowZoom 18s ease-in-out infinite alternate;
+    }
+
+    .fade-img{
+      mask-image:linear-gradient(to bottom, black 82%, transparent 100%);
+    }
+
+    .plan-card{
+      background:
+      linear-gradient(
+      180deg,
+      rgba(255,255,255,0.10),
+      rgba(255,255,255,0.04)
+      );
+    }
+
+    .premium-card{
+      background:
+      linear-gradient(
+      180deg,
+      rgba(120,220,255,0.22),
+      rgba(255,255,255,0.05)
+      );
+    }
+
+    /* FRASES */
+
+    .phrases-container{
+      overflow:hidden;
+      width:100%;
+      position:relative;
+    }
+
+    .phrases-track{
+      display:flex;
+      gap:24px;
+      width:max-content;
+      animation:scroll 22s linear infinite;
+    }
+
+    .phrase-card{
+      min-width:340px;
+      height:180px;
+      border-radius:32px;
+      padding:35px;
+      display:flex;
+      align-items:flex-end;
+      font-size:1.7rem;
+      font-weight:900;
+      line-height:1.15;
+      color:white;
+      position:relative;
+      overflow:hidden;
+      flex-shrink:0;
+      border:1px solid rgba(255,255,255,0.08);
+      transition:0.4s ease;
+    }
+
+    .phrase-card:hover{
+      transform:translateY(-6px);
+    }
+
+    .gradient1{
+      background:
+      linear-gradient(
+      135deg,
+      #0f172a,
+      #155e75,
+      #22d3ee
+      );
+    }
+
+    .gradient2{
+      background:
+      linear-gradient(
+      135deg,
+      #111827,
+      #2563eb,
+      #60a5fa
+      );
+    }
+
+    .gradient3{
+      background:
+      linear-gradient(
+      135deg,
+      #18181b,
+      #0f766e,
+      #67e8f9
+      );
+    }
+
+    .gradient4{
+      background:
+      linear-gradient(
+      135deg,
+      #1e293b,
+      #0891b2,
+      #38bdf8
+      );
+    }
+
+    .phrase-card::before{
+      content:"";
+      position:absolute;
+      top:-80px;
+      right:-80px;
+      width:200px;
+      height:200px;
+      background:rgba(255,255,255,0.10);
+      border-radius:999px;
+      filter:blur(20px);
+    }
+
+    @keyframes scroll{
+
+      0%{
+        transform:translateX(0);
+      }
+
+      100%{
+        transform:translateX(-50%);
+      }
+
+    }
+
+    @keyframes fadeUp{
+
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0px);
+      }
+
+    }
+
+    @keyframes slowZoom{
+
+      from{
+        transform:scale(1.02);
+      }
+
+      to{
+        transform:scale(1.10);
+      }
+
+    }
+
+    ::-webkit-scrollbar{
+      width:8px;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#222;
+      border-radius:20px;
+    }
+
+  </style>
+
+</head>
+
+<body class="text-white">
+
+
+
+<!-- NAVBAR -->
+
+<nav class="fixed top-0 left-0 w-full z-50 bg-black/40 backdrop-blur-xl border-b border-white/10">
+
+  <div class="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
+
+    <h1 class="text-2xl font-black tracking-[0.3em]">
+      FC
+    </h1>
+
+    <div class="hidden md:flex gap-10 text-sm text-gray-300">
+
+      <a href="#sobre" class="hover:text-cyan-100 transition">
+        Sobre mí
+      </a>
+
+      <a href="#transformaciones" class="hover:text-cyan-100 transition">
+        Transformaciones
+      </a>
+
+      <a href="#planes" class="hover:text-cyan-100 transition">
+        Planes
+      </a>
+
+      <a href="#contacto" class="hover:text-cyan-100 transition">
+        Contacto
+      </a>
+
+    </div>
+
+  </div>
+
+</nav>
+
+
+
+<!-- HERO -->
+
+<section class="relative min-h-screen flex items-center justify-center text-center overflow-hidden">
+
+  <img
+    src="img/1000192933.jpg.jpeg"
+    class="absolute inset-0 w-full h-full object-cover object-top opacity-80 slow-zoom"
+  >
+
+  <div class="absolute inset-0 hero-overlay"></div>
+
+  <div class="absolute top-0 left-[-200px] w-[500px] h-[500px] bg-cyan-400/20 blur-[140px] rounded-full"></div>
+
+  <div class="absolute bottom-[-150px] right-[-100px] w-[400px] h-[400px] bg-blue-500/10 blur-[120px] rounded-full"></div>
+
+  <div class="relative z-10 max-w-5xl px-6 mt-24">
+
+    <p class="uppercase tracking-[0.5em] text-gray-300 text-sm mb-6 hero-text">
+      Francisco Caballero
+    </p>
+
+    <h1 class="hero-title text-5xl md:text-7xl font-black leading-tight mb-8">
+
+      Construí un físico
+
+      <span class="block text-cyan-100">
+        imposible de ignorar.
+      </span>
+
+    </h1>
+
+    <p class="hero-text text-gray-300 text-lg md:text-xl leading-relaxed max-w-3xl mx-auto mb-10">
+
+      Asesorías enfocadas en gente que verdaderamente quiera progresar y lograr un cambio.
+      A dejarlo todo.
+    </p>
+
+    <div class="hero-text mt-10 flex justify-center gap-8 text-sm text-gray-400 uppercase tracking-[0.25em] flex-wrap mb-12">
+
+      <span>Cambio fisico</span>
+      <span>Cambio mental</span>
+      <span>Resultados reales</span>
+
+    </div>
+
+    <div class="hero-buttons flex flex-col sm:flex-row gap-5 justify-center">
+
+      <a
+        href="#planes"
+        class="bg-cyan-100 text-black px-10 py-4 rounded-full font-black hover:scale-105 transition"
+      >
+        Ver asesorías
+      </a>
+
+      <a
+        href="#transformaciones"
+        class="border border-white/20 px-10 py-4 rounded-full hover:bg-white/10 transition"
+      >
+        Ver transformaciones
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- SOBRE MI -->
+
+<section id="sobre" class="relative py-32 px-6 border-t border-white/10 overflow-hidden">
+
+  <div class="absolute left-[-200px] top-[100px] w-[400px] h-[400px] bg-cyan-400/10 blur-[140px] rounded-full"></div>
+
+  <div class="absolute right-[-200px] bottom-[0px] w-[400px] h-[400px] bg-blue-500/10 blur-[140px] rounded-full"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto grid md:grid-cols-2 gap-20 items-center">
+
+    <div>
+
+      <img
+        src="img/WhatsApp Image 2026-04-22 at 19.39.55 (3).jpeg"
+        class="rounded-[2.5rem] premium-border blue-glow w-full h-[850px] object-cover object-top fade-img"
+      >
+
+    </div>
+
+    <div>
+
+      <p class="uppercase tracking-[0.4em] text-gray-400 text-sm mb-6">
+        Sobre mí
+      </p>
+
+      <h2 class="text-5xl md:text-6xl font-black leading-tight mb-10">
+
+        Disciplina real.
+
+        <span class="block text-cyan-100/80">
+          resultados reales.
+        </span>
+
+      </h2>
+
+      <p class="text-gray-300 text-lg leading-relaxed mb-6">
+
+        Hace más de 3 años que vivo el entrenamiento como parte real de mi vida.
+        Durante ese proceso transformé completamente mi físico mientras cursaba el secundario con promedios superiores a 9 y trabajaba para pagar mis propias cosas.
+
+      </p>
+
+      <p class="text-gray-400 text-lg leading-relaxed mb-6">
+
+        El entrenamiento nunca fue una excusa para descuidar el resto de mi vida.
+        Fue justamente lo que me ayudó a desarrollar disciplina, constancia y mentalidad.
+
+      </p>
+
+      <p class="text-gray-400 text-lg leading-relaxed mb-12">
+
+        El objetivo de mis asesorías no es hacer un cambio magico.
+        Es ayudarte a construir resultados reales y un físico que refleje el trabajo que hacés.
+
+      </p>
+
+      <div class="grid grid-cols-2 gap-5">
+
+        <div class="glass premium-border blue-glow rounded-3xl p-7 hover-card">
+
+          <h3 class="text-4xl font-black mb-2 text-cyan-100">
+            55kg → 70kg
+          </h3>
+
+          <p class="text-gray-400">
+            Ganancia muscular manteniendo estética
+          </p>
+
+        </div>
+
+        <div class="glass premium-border blue-glow rounded-3xl p-7 hover-card">
+
+          <h3 class="text-4xl font-black mb-2 text-cyan-100">
+            +3 años
+          </h3>
+
+          <p class="text-gray-400">
+            Construyendo disciplina y progreso real
+          </p>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<!-- FRASES -->
+
+<section class="py-28 border-t border-white/10 bg-gradient-to-b from-black via-zinc-950 to-black overflow-hidden">
+
+  <div class="max-w-7xl mx-auto px-6 mb-16 text-center">
+
+    <p class="uppercase tracking-[0.4em] text-gray-500 text-sm mb-5">
+      Mentalidad
+    </p>
+
+    <h2 class="text-5xl md:text-6xl font-black leading-tight mb-6">
+
+      Un físico distinto
+
+      <span class="block text-cyan-100">
+        empieza con hábitos distintos.
+      </span>
+
+    </h2>
+
+    <p class="text-gray-400 text-lg max-w-3xl mx-auto leading-relaxed">
+
+      La disciplina no se construye un día.
+      Se construye todos los días.
+
+    </p>
+
+  </div>
+
+  <div class="overflow-hidden relative">
+
+    <div class="flex gap-6 whitespace-nowrap animate-[scroll_28s_linear_infinite] w-max px-6">
+
+      <!-- FRASE -->
+
+      <div class="bg-white/[0.04] border border-white/10 backdrop-blur-xl rounded-[2rem] px-10 py-8 min-w-[420px] hover:scale-[1.03] transition duration-300">
+
+        <p class="text-cyan-100 uppercase text-xs tracking-[0.35em] mb-5">
+          Disciplina
+        </p>
+
+        <h3 class="text-3xl font-black leading-tight text-white">
+          Hasta que tus puntos débiles sean lo que más destaque.
+        </h3>
+
+      </div>
+
+
+      <!-- FRASE -->
+
+      <div class="bg-white/[0.04] border border-white/10 backdrop-blur-xl rounded-[2rem] px-10 py-8 min-w-[420px] hover:scale-[1.03] transition duration-300">
+
+        <p class="text-cyan-100 uppercase text-xs tracking-[0.35em] mb-5">
+          Mentalidad
+        </p>
+
+        <h3 class="text-3xl font-black leading-tight text-white">
+          Los resultados llegan cuando dejás las excusas.
+        </h3>
+
+      </div>
+
+
+      <!-- FRASE -->
+
+      <div class="bg-white/[0.04] border border-white/10 backdrop-blur-xl rounded-[2rem] px-10 py-8 min-w-[420px] hover:scale-[1.03] transition duration-300">
+
+        <p class="text-cyan-100 uppercase text-xs tracking-[0.35em] mb-5">
+          Progreso
+        </p>
+
+        <h3 class="text-3xl font-black leading-tight text-white">
+          Tu cuerpo refleja los hábitos que repetís.
+        </h3>
+
+      </div>
+
+
+      <!-- FRASE -->
+
+      <div class="bg-white/[0.04] border border-white/10 backdrop-blur-xl rounded-[2rem] px-10 py-8 min-w-[420px] hover:scale-[1.03] transition duration-300">
+
+        <p class="text-cyan-100 uppercase text-xs tracking-[0.35em] mb-5">
+          Cambio
+        </p>
+
+        <h3 class="text-3xl font-black leading-tight text-white">
+          La disciplina vale más que cualquier motivación.
+        </h3>
+
+      </div>
+
+
+      <!-- FRASE -->
+
+      <div class="bg-white/[0.04] border border-white/10 backdrop-blur-xl rounded-[2rem] px-10 py-8 min-w-[420px] hover:scale-[1.03] transition duration-300">
+
+        <p class="text-cyan-100 uppercase text-xs tracking-[0.35em] mb-5">
+          Estética
+        </p>
+
+        <h3 class="text-3xl font-black leading-tight text-white">
+          Construí un físico que transmita trabajo real.
+        </h3>
+
+      </div>
+
+
+      <!-- DUPLICADAS -->
+
+      <div class="bg-white/[0.04] border border-white/10 backdrop-blur-xl rounded-[2rem] px-10 py-8 min-w-[420px] hover:scale-[1.03] transition duration-300">
+
+        <p class="text-cyan-100 uppercase text-xs tracking-[0.35em] mb-5">
+          Disciplina
+        </p>
+
+        <h3 class="text-3xl font-black leading-tight text-white">
+          Hasta que tus puntos débiles sean lo que más destaque.
+        </h3>
+
+      </div>
+
+
+      <div class="bg-white/[0.04] border border-white/10 backdrop-blur-xl rounded-[2rem] px-10 py-8 min-w-[420px] hover:scale-[1.03] transition duration-300">
+
+        <p class="text-cyan-100 uppercase text-xs tracking-[0.35em] mb-5">
+          Mentalidad
+        </p>
+
+        <h3 class="text-3xl font-black leading-tight text-white">
+          Los resultados llegan cuando dejás las excusas.
+        </h3>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+<!-- PLANES -->
+
+<section id="planes" class="relative py-32 px-6 border-t border-white/10 overflow-hidden">
+
+  <!-- EFECTOS -->
+
+  <div class="absolute left-[-200px] top-[150px] w-[450px] h-[450px] bg-cyan-400/10 blur-[140px] rounded-full"></div>
+
+  <div class="absolute right-[-150px] bottom-[0px] w-[400px] h-[400px] bg-blue-500/10 blur-[140px] rounded-full"></div>
+
+  <div class="relative z-10 max-w-7xl mx-auto">
+
+    <!-- TITULO -->
+
+    <div class="text-center mb-20">
+
+      <p class="uppercase tracking-[0.4em] text-gray-500 text-sm mb-5">
+        Asesorías
+      </p>
+
+      <h2 class="text-5xl md:text-6xl font-black leading-tight mb-6">
+
+        Elegí cómo
+
+        <span class="block text-cyan-100">
+          querés progresar.
+        </span>
+
+      </h2>
+
+      <p class="text-gray-400 text-lg max-w-3xl mx-auto leading-relaxed">
+
+        Cada asesoría está pensada para personas que realmente quieren cambiar su físico
+        y dejar de improvisar.
+
+      </p>
+
+    </div>
+
+
+    <!-- CARDS -->
+
+    <div class="grid lg:grid-cols-3 gap-10 items-start">
+
+
+      <!-- PLAN BASE -->
+
+      <div class="plan-card premium-border rounded-[2.5rem] p-10 hover-card relative overflow-hidden">
+
+        <div class="absolute top-[-80px] right-[-80px] w-[180px] h-[180px] bg-white/5 rounded-full blur-[60px]"></div>
+
+        <p class="uppercase tracking-[0.3em] text-gray-400 text-xs mb-5">
+          Base
+        </p>
+
+        <h3 class="text-4xl font-black mb-4">
+          Plan Inicial
+        </h3>
+
+        <p class="text-5xl font-black text-cyan-100 mb-8">
+          19 USD
+        </p>
+
+        <div class="space-y-5 text-gray-300 leading-relaxed mb-10">
+
+          <p>
+            • Rutina personalizada según tu objetivo y nivel.
+          </p>
+
+          <p>
+            • División adaptada a tus horarios y frecuencia.
+          </p>
+
+          <p>
+            • Explicación detallada de ejercicios.
+          </p>
+
+          <p>
+            • Recomendaciones para progresar correctamente.
+          </p>
+
+          <p>
+            • Ideal para dejar de entrenar sin estructura.
+          </p>
+
+        </div>
+
+        <div class="border-t border-white/10 pt-8 mb-10">
+
+          <p class="text-gray-500 text-sm leading-relaxed">
+
+            Perfecto para personas que quieren empezar de manera seria
+            y entender cómo progresar de verdad.
+
+          </p>
+
+        </div>
+
+        <a
+          href="https://wa.me/543585708775"
+          class="block text-center bg-white text-black py-4 rounded-full font-black hover:scale-[1.03] transition"
+        >
+          Empezar
+        </a>
+
+      </div>
+
+
+
+      <!-- PLAN INTERMEDIO -->
+
+      <div class="premium-card premium-border blue-glow rounded-[2.5rem] p-10 hover-card relative overflow-hidden scale-[1.03]">
+
+        <div class="absolute top-[-120px] right-[-100px] w-[260px] h-[260px] bg-cyan-300/20 rounded-full blur-[90px]"></div>
+
+        <div class="bg-cyan-100 text-black inline-block px-5 py-2 rounded-full text-xs font-black tracking-[0.2em] mb-7">
+
+          MÁS ELEGIDO
+
+        </div>
+
+        <p class="uppercase tracking-[0.3em] text-cyan-100 text-xs mb-5">
+          Intermedio
+        </p>
+
+        <h3 class="text-4xl font-black mb-4">
+          Plan Progreso
+        </h3>
+
+        <p class="text-5xl font-black text-cyan-100 mb-8">
+          39 USD
+        </p>
+
+        <div class="space-y-5 text-gray-200 leading-relaxed mb-10">
+
+          <p>
+            • Rutina totalmente personalizada.
+          </p>
+
+          <p>
+            • Guía alimentaria orientativa según objetivo.
+          </p>
+
+          <p>
+            • Seguimiento semanal.
+          </p>
+
+          <p>
+            • Ajustes constantes en entrenamiento.
+          </p>
+
+          <p>
+            • Resolución de dudas por WhatsApp.
+          </p>
+
+          <p>
+            • Correcciones técnicas y recomendaciones.
+          </p>
+
+          <p>
+            • Estrategia enfocada en progreso real y estética.
+          </p>
+
+        </div>
+
+        <div class="border-t border-cyan-100/10 pt-8 mb-10">
+
+          <p class="text-gray-300 text-sm leading-relaxed">
+
+            Para personas comprometidas que quieren acelerar resultados
+            y dejar de cometer errores.
+
+          </p>
+
+        </div>
+
+        <a
+          href="https://wa.me/543585708775"
+          class="block text-center bg-cyan-100 text-black py-4 rounded-full font-black hover:scale-[1.03] transition"
+        >
+          Empezar
+        </a>
+
+      </div>
+
+
+
+      <!-- PLAN PREMIUM -->
+
+      <div class="plan-card premium-border rounded-[2.5rem] p-10 hover-card relative overflow-hidden">
+
+        <div class="absolute top-[-80px] right-[-80px] w-[180px] h-[180px] bg-cyan-400/10 rounded-full blur-[60px]"></div>
+
+        <p class="uppercase tracking-[0.3em] text-gray-400 text-xs mb-5">
+          Premium
+        </p>
+
+        <h3 class="text-4xl font-black mb-4">
+          Plan Elite
+        </h3>
+
+        <p class="text-5xl font-black text-cyan-100 mb-8">
+          79 USD
+        </p>
+
+        <div class="space-y-5 text-gray-300 leading-relaxed mb-10">
+
+          <p>
+            • Seguimiento prioritario y cercano.
+          </p>
+
+          <p>
+            • Rutina completamente personalizada.
+          </p>
+
+          <p>
+            • Dieta personalizada acorde a tu objetivo.
+          </p>
+
+          <p>
+            • Ajustes constantes según progreso.
+          </p>
+
+          <p>
+            • Análisis físico detallado.
+          </p>
+
+          <p>
+            • Correcciones técnicas completas.
+          </p>
+
+          <p>
+            • Estrategia individual para maximizar resultados.
+          </p>
+
+          <p>
+            • Atención más directa y personalizada.
+          </p>
+
+        </div>
+
+        <div class="border-t border-white/10 pt-8 mb-10">
+
+          <p class="text-gray-500 text-sm leading-relaxed">
+
+            La opción más completa para quienes realmente quieren llevar
+            su físico al máximo nivel posible.
+
+          </p>
+
+        </div>
+
+        <a
+          href="https://wa.me/543585708775"
+          class="block text-center bg-gradient-to-r from-cyan-100 to-blue-200 text-black py-4 rounded-full font-black hover:scale-[1.03] transition"
+        >
+          Empezar
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- FINAL -->
+
+<section id="contacto" class="relative py-44 overflow-hidden border-t border-white/10 bg-gradient-to-b from-black via-zinc-950 to-cyan-950/40">
+
+  <div class="absolute top-[-150px] left-[-100px] w-[500px] h-[500px] bg-cyan-400/20 blur-[150px] rounded-full"></div>
+
+  <div class="absolute bottom-[-150px] right-[-100px] w-[500px] h-[500px] bg-blue-500/20 blur-[150px] rounded-full"></div>
+
+  <!-- IMAGEN MÁS VISIBLE -->
+
+  <div class="absolute inset-0 opacity-[0.16]">
+
+    <img
+      src="img/WhatsApp Image 2026-05-19 at 16.56.01.jpeg"
+      class="w-full h-full object-cover object-top"
+    >
+
+  </div>
+
+  <div class="relative z-10 max-w-5xl mx-auto text-center px-6">
+
+    <h2 class="text-5xl md:text-7xl font-black leading-tight mb-10">
+
+      Cambiá tu físico.
+
+      <span class="block text-cyan-100">
+        cambiá tu mentalidad.
+      </span>
+
+    </h2>
+
+    <p class="text-gray-300 text-xl leading-relaxed max-w-3xl mx-auto mb-14">
+
+      La diferencia entre seguir igual o transformarte,
+      suele ser empezar de verdad.
+
+    </p>
+
+    <div class="flex flex-col sm:flex-row gap-5 justify-center">
+
+      <a
+        href="https://wa.me/543585708775"
+        class="bg-cyan-100 text-black px-10 py-4 rounded-full font-black hover:scale-105 transition"
+      >
+        Empezar ahora
+      </a>
+
+      <a
+        href="https://instagram.com/francaballero.fit"
+        class="border border-white/20 px-10 py-4 rounded-full hover:bg-white/10 transition"
+      >
+        Ver Instagram
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+
+<style>
+
+@keyframes scroll{
+
+  0%{
+    transform:translateX(0);
+  }
+
+  100%{
+    transform:translateX(-50%);
+  }
+
+}
+
+</style>
